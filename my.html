@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch the Ball Game</title>
+    <style>
+        body {
+            text-align: center;
+            background: #c3f3ff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #score {
+            font-size: 24px;
+            margin: 10px;
+        }
+
+        #ball {
+            width: 60px;
+            height: 60px;
+            background: red;
+            border-radius: 50%;
+            position: absolute;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Catch the Ball 🎯</h1>
+    <div id="score">Score: 0</div>
+    <button onclick="startGame()">Start Game</button>
+
+    <div id="ball" style="display:none;"></div>
+
+    <script>
+        let score = 0;
+        let ball = document.getElementById("ball");
+        let scoreDisplay = document.getElementById("score");
+
+        function startGame() {
+            score = 0;
+            scoreDisplay.innerHTML = "Score: " + score;
+            ball.style.display = "block";
+            moveBall();
+        }
+
+        ball.onclick = function () {
+            score++;
+            scoreDisplay.innerHTML = "Score: " + score;
+            moveBall();
+        };
+
+        function moveBall() {
+            let x = Math.random() * (window.innerWidth - 80);
+            let y = Math.random() * (window.innerHeight - 120);
+
+            ball.style.left = x + "px";
+            ball.style.top = y + "px";
+        }
+    </script>
+
+</body>
+</html>
