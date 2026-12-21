@@ -1,75 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catch the Ball Game</title>
-    <style>
-        body {
-            text-align: center;
-            background: #c3f3ff;
-            font-family: Arial, sans-serif;
-        }
-
-        h1 {
-            color: #333;
-        }
-
-        #score {
-            font-size: 24px;
-            margin: 10px;
-        }
-
-        #ball {
-            width: 60px;
-            height: 60px;
-            background: red;
-            border-radius: 50%;
-            position: absolute;
-            cursor: pointer;
-        }
-
-        button {
-            padding: 10px 20px;
-            font-size: 20px;
-            margin-top: 20px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151a24">
+<meta name="description" content="A fast-paced reaction game. Catch targets, build combos and beat your personal best.">
+<title>Catch the Ball — Reaction Arcade</title>
+<style>
+:root{color-scheme:dark;--bg:#10141e;--panel:#1a202e;--board:#111722;--line:#303a4a;--text:#f4f6fb;--muted:#a0acc0;--accent:#c9f778;--accent-dark:#17220d;--cyan:#73e4f1;--warn:#ffb86f;--bad:#ff8797;--shadow:0 22px 70px #05070c50}
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;min-width:280px;min-height:100svh;background:radial-gradient(ellipse at 15% 0%,#24344865,transparent 45%),radial-gradient(ellipse at 95% 85%,#252f474d,transparent 45%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.5} button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}button:disabled{cursor:not-allowed;opacity:.48} .wrap{width:min(1240px,100%);margin:auto;padding:28px 32px 32px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:35px}.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.logo{width:35px;height:35px;display:grid;place-items:center;border:1px solid #a6d96563;border-radius:12px;background:#c9f77812}.logo:before{width:15px;height:15px;content:"";display:block;border:3px solid var(--accent);border-radius:50%;box-shadow:0 0 17px #c9f77848}.small-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;background:#1b2330;color:var(--muted);border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:650;transition:background .2s,color .2s}.small-btn:hover{background:#263345;color:var(--text)}.small-btn span:first-child{font-size:16px}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 23px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,6.2vw,64px);line-height:1.02;font-weight:800;letter-spacing:-.06em}h1 span{color:var(--accent)}.intro p{color:var(--muted);max-width:380px;padding-bottom:4px;font-size:14px}.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:16px}.stat{min-width:0;position:relative;background:linear-gradient(160deg,#232c3d,#1a202e);border:1px solid var(--line);border-radius:16px;padding:16px 19px 15px;min-height:99px}.stat-label{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.045em;text-transform:uppercase}.stat-num{display:flex;align-items:baseline;gap:6px;font-size:clamp(25px,3.7vw,39px);font-weight:800;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:8px}.stat-num small{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:0}.score-stat .stat-num{color:var(--accent)}.time-stat .stat-num{color:var(--cyan)}.time-stat.urgent .stat-num{color:var(--warn)}.record-indicator{display:none;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.04em}.record-indicator.visible{display:inline}.timer-track{height:4px;background:#353e50;margin-top:10px;border-radius:99px;overflow:hidden}.timer-fill{display:block;height:100%;width:100%;background:var(--cyan);border-radius:inherit;transition:background .2s}.urgent .timer-fill{background:var(--warn)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.arena-panel{min-width:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}.arena-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line)}.arena-status{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}.status-dot{width:8px;height:8px;border-radius:50%;background:#75849b}.running .status-dot{background:var(--accent);box-shadow:0 0 12px #c9f77890}.arena-actions{display:flex;gap:8px}.arena-actions .small-btn{padding:7px 11px}.arena{position:relative;isolation:isolate;height:clamp(390px,53vh,565px);overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#25354c30,transparent 70%),radial-gradient(circle,#63789632 1px,transparent 1.5px) 0 0/25px 25px,var(--board);touch-action:manipulation;user-select:none;cursor:default}.arena.active{cursor:crosshair}.arena:before{content:"";position:absolute;inset:15px;border:1px solid #65768b24;border-radius:13px;pointer-events:none}.arena-overlay{display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;inset:0;padding:24px;text-align:center;z-index:5;background:radial-gradient(ellipse at center,#172332f5 0%,#111722ad 63%,#11172270 100%);animation:overlay-in .24s ease-out}.overlay-illustration{width:110px;height:110px;display:grid;place-items:center;position:relative;margin-bottom:19px;pointer-events:none}.overlay-illustration:before,.overlay-illustration:after{content:"";position:absolute;inset:0;border:1px solid #c9f77829;border-radius:50%;animation:halo 3s ease-in-out infinite}.overlay-illustration:after{inset:13px;animation-delay:.4s;border-color:#c9f77845}.demo-ball{width:59px;height:59px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#efffcf 0,#c9f778 21%,#9ac94f 65%,#537b26 100%);box-shadow:0 0 30px #c9f7784a,inset 0 0 12px #ffffff23;animation:float 2.8s ease-in-out infinite}.arena-overlay h2{font-size:clamp(28px,4.5vw,42px);line-height:1.08;letter-spacing:-.045em;margin:0 0 12px}.arena-overlay p{color:var(--muted);font-size:14px;max-width:290px;line-height:1.6}.primary{min-width:172px;display:inline-flex;gap:9px;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-dark);border:0;border-radius:12px;padding:13px 21px;box-shadow:0 6px 22px #c9f77822;font-size:15px;font-weight:800;transition:transform .18s,background .18s,box-shadow .18s}.primary:hover{background:#dbff9e;box-shadow:0 7px 25px #c9f77844;transform:translateY(-2px)}.primary:active{transform:scale(.98)}.overlay-footer{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px}.end-score{font-size:56px;color:var(--accent);font-weight:850;letter-spacing:-.06em;line-height:1.1;font-variant-numeric:tabular-nums;margin:0 0 12px}.result-grid{display:flex;justify-content:center;gap:25px;margin-top:20px}.result-grid div{display:flex;flex-direction:column;gap:2px}.result-grid strong{font-size:20px;color:var(--text)}.result-grid span{font-size:12px;color:var(--muted)}.record-text{margin-top:8px;font-size:12px;font-weight:750;color:var(--accent)}.arena-bottom{min-height:49px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 17px;color:var(--muted);font-size:12px}.arena-bottom .hint{display:flex;align-items:center;gap:8px}.key{font:inherit;font-weight:750;background:#232d3c;border:1px solid #404b5e;border-radius:5px;padding:1px 6px;color:#cdd7e6}.status-text{font-weight:650;color:var(--muted);text-align:right}.sidebar{display:flex;flex-direction:column;gap:14px}.panel{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:18px;box-shadow:0 12px 36px #06081028}.panel h2{font-size:17px;letter-spacing:-.025em;margin-bottom:17px}.field-label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px}.option-group{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:4px;background:#111722;border:1px solid #2d3748;border-radius:11px}.option{border:1px solid transparent;background:transparent;color:var(--muted);font-size:12px;font-weight:720;padding:9px 4px;border-radius:8px;transition:background .16s,color .16s,border .16s}.option:not(:disabled):hover{color:var(--text);background:#2d384b}.option.selected{color:var(--accent);background:#c9f77813;border-color:#b1df6650}.option.selected:not(:disabled):hover{color:var(--accent);background:#c9f7781c}.option:disabled{opacity:.65}.field+.field{margin-top:17px}.field-note{font-size:12px;min-height:38px;color:var(--muted);padding-top:9px;line-height:1.5}.progress-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;color:var(--muted);font-size:12px}.progress-head strong{color:var(--accent);font-size:16px;line-height:1}.segments{display:flex;gap:5px}.segments i{height:7px;flex:1;border-radius:4px;background:#3a4557;transition:background .18s,transform .18s}.segments i.filled{background:var(--accent);box-shadow:0 0 8px #c9f77840}.metrics{margin-top:18px;display:grid;gap:10px}.metric{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.metric strong{color:var(--text);font-variant-numeric:tabular-nums}.metric + .metric{border-top:1px solid var(--line);padding-top:10px}.rules{display:grid;gap:11px}.rules li{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.45;color:var(--muted)}.rules{list-style:none;padding:0;margin:0}.rule-icon{color:var(--accent);border:1px solid #c9f7783b;background:#c9f7780c;width:23px;height:23px;flex:0 0 23px;display:grid;place-items:center;border-radius:7px;line-height:1;font-weight:800}.rules strong{color:var(--text);font-weight:680}.target{position:absolute;z-index:2;display:grid;place-items:center;padding:0;width:76px;height:76px;transform:translate(-50%,-50%);border:0;background:none;border-radius:50%;outline-offset:1px;cursor:crosshair;touch-action:manipulation}.target .orb{position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 31% 24%,#f8ffe8,#d5ff9b 18%,#b9f560 40%,#7caf31 76%,#496f1f);box-shadow:0 0 23px #b9f5606b,inset -4px -5px 12px #345d264f;transition:filter .16s;pointer-events:none}.target:hover .orb{filter:brightness(1.13)}.target .orb:after{content:"";position:absolute;inset:37%;border:1px solid #ecffcabc;border-radius:50%;box-shadow:0 0 5px #fff9}.target .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--accent) var(--life,100%),#c9f77825 0);mask:radial-gradient(circle,transparent 61%,#000 64%);pointer-events:none}.target.spawn .orb{animation:spawn .21s cubic-bezier(.22,1.55,.44,1) both}.target:focus-visible{outline-offset:5px}.burst{position:absolute;z-index:3;width:0;height:0;pointer-events:none}.burst b{display:block;position:absolute;left:0;top:0;transform:translate(-50%,-50%);font-size:19px;font-weight:850;color:var(--accent);text-shadow:0 2px 10px #0008;animation:points .65s ease-out forwards;white-space:nowrap}.burst i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px #c9f778aa;animation:particle .5s ease-out forwards}.miss-marker{position:absolute;z-index:3;pointer-events:none;font-weight:850;font-size:26px;color:var(--bad);animation:miss .45s ease-out forwards}.arena.flash{animation:flash .25s ease-out}.stat.bump .stat-num{animation:bump .22s cubic-bezier(.2,.8,.3,1)}@keyframes spawn{from{transform:scale(.45);opacity:.1}to{transform:scale(1);opacity:1}}@keyframes halo{0%,100%{transform:scale(.95);opacity:.65}50%{transform:scale(1.08);opacity:1}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes overlay-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes particle{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}@keyframes points{from{transform:translate(-50%,-50%) scale(.8);opacity:1}to{transform:translate(-50%,-54px) scale(1.07);opacity:0}}@keyframes miss{from{transform:translate(-50%,-50%) scale(.85);opacity:1}to{transform:translate(-50%,-48px) scale(1.1);opacity:0}}@keyframes flash{50%{box-shadow:inset 0 0 75px #ff879713}}@keyframes bump{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media(max-width:900px){.wrap{padding:23px}.layout{grid-template-columns:minmax(0,1fr) 260px}.panel{padding:15px}.arena{height:clamp(365px,55vh,500px)}.intro p{max-width:260px}.arena-bottom{font-size:11px}}
+@media(max-width:720px){.wrap{padding:20px 16px}.top{margin-bottom:24px}.intro{display:block;margin-bottom:20px}.intro p{max-width:none;margin-top:9px}.stats{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}.stat{min-height:83px;padding:12px 14px}.stat-num{font-size:29px}.layout{grid-template-columns:1fr;gap:12px}.arena-panel{border-radius:17px}.arena{height:clamp(310px,52svh,460px)}.arena-top{padding:12px}.arena-bottom{padding:10px 12px}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sidebar .panel:first-child{grid-column:1/-1}.field-note{min-height:0}.sidebar .panel h2{margin-bottom:13px}.overlay-illustration{width:82px;height:82px;margin-bottom:13px}.demo-ball{width:45px;height:45px}.arena-overlay h2{margin-bottom:8px}.arena-overlay p{font-size:13px}.overlay-footer{margin-top:16px}.result-grid{gap:16px;margin-top:12px}.end-score{font-size:44px}.brand{font-size:11px}.key-hint{display:none}}
+@media(max-width:410px){.sidebar{grid-template-columns:1fr}.arena-actions .small-btn{padding:7px 9px;font-size:12px}.arena-bottom{align-items:flex-start}.status-text{max-width:125px}.top .small-btn{font-size:12px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+</style>
 </head>
 <body>
-
-    <h1>Catch the Ball 🎯</h1>
-    <div id="score">Score: 0</div>
-    <button onclick="startGame()">Start Game</button>
-
-    <div id="ball" style="display:none;"></div>
-
-    <script>
-        let score = 0;
-        let ball = document.getElementById("ball");
-        let scoreDisplay = document.getElementById("score");
-
-        function startGame() {
-            score = 0;
-            scoreDisplay.innerHTML = "Score: " + score;
-            ball.style.display = "block";
-            moveBall();
-        }
-
-        ball.onclick = function () {
-            score++;
-            scoreDisplay.innerHTML = "Score: " + score;
-            moveBall();
-        };
-
-        function moveBall() {
-            let x = Math.random() * (window.innerWidth - 80);
-            let y = Math.random() * (window.innerHeight - 120);
-
-            ball.style.left = x + "px";
-            ball.style.top = y + "px";
-        }
-    </script>
-
+<main class="wrap">
+  <header class="top"><div class="brand"><span class="logo" aria-hidden="true"></span>Reaction Arcade</div><button id="sound" class="small-btn" type="button" aria-pressed="false"><span aria-hidden="true">♪</span><span id="sound-label">Sound off</span></button></header>
+  <section class="intro"><h1>Catch the <span>Ball.</span></h1><p>Catch as many targets as you can before time runs out. Stay accurate to build your multiplier.</p></section>
+  <section class="stats" aria-label="Round statistics">
+    <div class="stat score-stat" id="score-stat"><div class="stat-label">Score</div><div class="stat-num" id="score">0</div></div>
+    <div class="stat time-stat" id="time-stat"><div class="stat-label">Time left</div><div class="stat-num"><span id="time">30</span><small>sec</small></div><div class="timer-track" aria-hidden="true"><span class="timer-fill" id="timer-fill"></span></div></div>
+    <div class="stat"><div class="stat-label">Streak</div><div class="stat-num"><span id="streak">0</span><small id="multiplier">×1</small></div></div>
+    <div class="stat"><div class="stat-label">Personal best <span id="record" class="record-indicator">NEW</span></div><div class="stat-num" id="best">0</div></div>
+  </section>
+  <div class="layout">
+    <section class="arena-panel" aria-label="Game area">
+      <div class="arena-top" id="arena-top"><div class="arena-status"><span class="status-dot" aria-hidden="true"></span><span id="state-text" role="status">Ready to play</span></div><div class="arena-actions"><button class="small-btn" id="pause" type="button" disabled>Pause</button><button class="small-btn" id="restart" type="button" disabled>Restart</button></div></div>
+      <div class="arena" id="arena">
+        <button class="target" id="target" type="button" aria-label="Catch the ball" hidden><span class="ring" aria-hidden="true"></span><span class="orb" aria-hidden="true"></span></button>
+        <div class="arena-overlay" id="overlay">
+          <div class="overlay-illustration" id="illustration" aria-hidden="true"><span class="demo-ball"></span></div>
+          <h2 id="overlay-title">Ready, set, catch!</h2>
+          <div id="end-score" class="end-score" hidden>0</div>
+          <p id="overlay-desc">Tap the glowing ball. Catch it before the ring runs out.</p>
+          <div class="result-grid" id="result-grid" hidden><div><strong id="final-hits">0</strong><span>Caught</span></div><div><strong id="final-accuracy">0%</strong><span>Accuracy</span></div><div><strong id="final-streak">0</strong><span>Best streak</span></div></div>
+          <div class="record-text" id="result-record" hidden>New personal best!</div>
+          <div class="overlay-footer"><button class="primary" id="play" type="button"><span id="play-text">Start game</span><span aria-hidden="true">▶</span></button></div>
+        </div>
+      </div>
+      <div class="arena-bottom"><span class="hint"><span class="key-hint"><kbd class="key">P</kbd> pause · </span>Click or tap to catch</span><span id="status-text" class="status-text">30 sec · Normal</span></div>
+    </section>
+    <aside class="sidebar">
+      <section class="panel" aria-label="Game settings"><h2>Game setup</h2>
+        <div class="field"><span class="field-label" id="duration-label">Round duration</span><div class="option-group" role="group" aria-labelledby="duration-label"><button class="option" data-duration="15" aria-pressed="false">15s</button><button class="option selected" data-duration="30" aria-pressed="true">30s</button><button class="option" data-duration="60" aria-pressed="false">60s</button></div></div>
+        <div class="field"><span class="field-label" id="difficulty-label">Difficulty</span><div class="option-group" role="group" aria-labelledby="difficulty-label"><button class="option" data-difficulty="easy" aria-pressed="false">Easy</button><button class="option selected" data-difficulty="normal" aria-pressed="true">Normal</button><button class="option" data-difficulty="hard" aria-pressed="false">Hard</button></div><p id="difficulty-note" class="field-note">Medium-sized targets. 1.3 seconds to catch each ball.</p></div>
+      </section>
+      <section class="panel"><h2>Combo meter</h2><div class="progress-head"><span id="combo-hint">5 catches to ×2</span><strong id="combo-value">×1</strong></div><div class="segments" id="segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="metrics"><div class="metric"><span>Caught</span><strong id="hits">0</strong></div><div class="metric"><span>Missed</span><strong id="misses">0</strong></div><div class="metric"><span>Accuracy</span><strong id="accuracy">—</strong></div></div></section>
+      <section class="panel"><h2>How to play</h2><ul class="rules"><li><span class="rule-icon" aria-hidden="true">+</span><span><strong>Catch the ball</strong> for 10 points.</span></li><li><span class="rule-icon" aria-hidden="true">×</span><span>Every 5 catches in a row increases the multiplier, up to <strong>×3</strong>.</span></li><li><span class="rule-icon" aria-hidden="true">!</span><span>Missing a target or tapping empty space resets your streak.</span></li></ul></section>
+    </aside>
+  </div>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const arena = $('arena'), target = $('target'), overlay = $('overlay');
+const durationButtons = [...document.querySelectorAll('[data-duration]')];
+const difficultyButtons = [...document.querySelectorAll('[data-difficulty]')];
+const segments = [...$('segments').children];
+const modes = {easy:{label:'Easy',size:88,life:2000,note:'Big targets. 2 seconds to catch each ball.'},normal:{label:'Normal',size:76,life:1300,note:'Medium-sized targets. 1.3 seconds to catch each ball.'},hard:{label:'Hard',size:58,life:850,note:'Small targets. Just 0.85 seconds to catch each ball.'}};
+let duration = 30, difficulty = 'normal', state = 'ready', score = 0, streak = 0, bestStreak = 0, hits = 0, misses = 0, best = 0, roundBest = 0, deadline = 0, targetDeadline = 0, remaining = 30000, targetRemaining = 1300, raf = null, soundOn = false, audioContext = null, previousX = null, previousY = null;
+const key = () => 'catch-ball-best-v1:' + difficulty + ':' + duration;
+function readBest(){try{const v=Number(localStorage.getItem(key()));return Number.isSafeInteger(v) && v>=0?v:0;}catch{return 0;}}
+function persistBest(){try{localStorage.setItem(key(),String(best));}catch{/* Play still works without storage. */}}
+function multiplier(){return Math.min(3,1+Math.floor(streak/5));}
+function accuracy(){return hits+misses?Math.round(hits/(hits+misses)*100):0;}
+function setFeedback(text){$('status-text').textContent=text;}
+function stats(){
+  $('score').textContent=score;$('streak').textContent=streak;$('multiplier').textContent='×'+multiplier();$('best').textContent=best;
+  $('record').classList.toggle('visible',score>roundBest && score>0);$('hits').textContent=hits;$('misses').textContent=misses;$('accuracy').textContent=hits+misses?accuracy()+'%':'—';
+  $('combo-value').textContent='×'+multiplier();$('combo-hint').textContent=multiplier()===3?'Maximum multiplier':(5-streak%5)+' catches to ×'+(multiplier()+1);
+  segments.forEach((el,i)=>el.classList.toggle('filled',multiplier()===3||i<streak%5));
+}
+function showTime(ms){const n=Math.max(0,ms);$('time').textContent=Math.ceil(n/1000);$('timer-fill').style.width=(n/(duration*1000)*100)+'%';$('time-stat').classList.toggle('urgent',n<=5000 && state==='running');}
+function controlState(next){state=next;const busy=next==='running'||next==='paused'; durationButtons.concat(difficultyButtons).forEach(b=>b.disabled=busy);$('pause').disabled=!busy;$('pause').textContent=next==='paused'?'Resume':'Pause';$('restart').disabled=next==='ready';$('arena-top').classList.toggle('running',next==='running');arena.classList.toggle('active',next==='running');$('state-text').textContent={ready:'Ready to play',running:'Round in progress',paused:'Paused',ended:'Round complete'}[next];}
+function refreshSettings(){durationButtons.forEach(b=>{const active=Number(b.dataset.duration)===duration;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});difficultyButtons.forEach(b=>{const active=b.dataset.difficulty===difficulty;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});$('difficulty-note').textContent=modes[difficulty].note;setFeedback(duration+' sec · '+modes[difficulty].label);}
+function resetStats(){score=streak=bestStreak=hits=misses=0;best=readBest();roundBest=best;remaining=duration*1000;previousX=previousY=null;stats();showTime(remaining);}
+function clearEffects(){arena.querySelectorAll('.burst,.miss-marker').forEach(e=>e.remove());arena.classList.remove('flash');}
+function stopFrame(){if(raf!==null)cancelAnimationFrame(raf);raf=null;}
+function ready(){stopFrame();clearEffects();target.hidden=true;controlState('ready');resetStats();refreshSettings();overlay.hidden=false;$('illustration').hidden=false;$('end-score').hidden=true;$('result-grid').hidden=true;$('result-record').hidden=true;$('overlay-title').textContent='Ready, set, catch!';$('overlay-desc').textContent='Tap the glowing ball. Catch it before the ring runs out.';$('play-text').textContent='Start game';}
+function spawn(now){const m=modes[difficulty];const w=arena.clientWidth,h=arena.clientHeight;const size=Math.max(30,Math.min(m.size,w-36,h-36));const pad=size/2+18;const choose=(max)=>pad+Math.random()*Math.max(0,max-pad*2);let x,y;for(let i=0;i<12;i++){x=choose(w);y=choose(h);if(previousX===null||Math.hypot(x-previousX,y-previousY)>size*.95)break;}previousX=x;previousY=y;target.style.width=size+'px';target.style.height=size+'px';target.style.left=x+'px';target.style.top=y+'px';target.style.setProperty('--life','100%');target.hidden=false;target.classList.remove('spawn');void target.offsetWidth;target.classList.add('spawn');targetDeadline=now+m.life;}
+function start(){stopFrame();clearEffects();resetStats();controlState('running');overlay.hidden=true;let now=performance.now();deadline=now+duration*1000;showTime(duration*1000);spawn(now);setFeedback('Catch the ball!');raf=requestAnimationFrame(tick);}
+function tick(now){raf=null;if(state!=='running')return;remaining=deadline-now;if(remaining<=0){finish();return;}showTime(remaining);if(now>=targetDeadline){registerMiss(previousX,previousY,true);spawn(now);}target.style.setProperty('--life',Math.max(0,(targetDeadline-now)/modes[difficulty].life*100)+'%');raf=requestAnimationFrame(tick);}
+function pause(){if(state!=='running')return;const now=performance.now();remaining=Math.max(0,deadline-now);if(remaining<=0){finish();return;}targetRemaining=Math.max(0,targetDeadline-now);stopFrame();controlState('paused');target.hidden=true;overlay.hidden=false;$('illustration').hidden=true;$('end-score').hidden=true;$('result-grid').hidden=true;$('result-record').hidden=true;$('overlay-title').textContent='Time out.';$('overlay-desc').textContent='Your timer and streak are saved for this round.';$('play-text').textContent='Resume game';setFeedback('Round paused');showTime(remaining);}
+function resume(){if(state!=='paused')return;const now=performance.now();controlState('running');overlay.hidden=true;target.hidden=false;deadline=now+remaining;targetDeadline=now+targetRemaining;setFeedback('Catch the ball!');raf=requestAnimationFrame(tick);}
+function finish(){stopFrame();controlState('ended');remaining=0;showTime(0);target.hidden=true;overlay.hidden=false;$('illustration').hidden=true;$('overlay-title').textContent='Time’s up!';$('overlay-desc').textContent='Your final score';$('end-score').hidden=false;$('end-score').textContent=score;$('result-grid').hidden=false;$('final-hits').textContent=hits;$('final-accuracy').textContent=accuracy()+'%';$('final-streak').textContent=bestStreak;$('result-record').hidden=!(score>roundBest && score>0);$('play-text').textContent='Play again';setFeedback('Round complete');tone('end');}
+function tone(kind){if(!soundOn)return;try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});const t=audioContext.currentTime,o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sine';const f=kind==='miss'?180:kind==='end'?480:420+multiplier()*110;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(kind==='miss'?100:f*1.32,t+.11);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(audioContext.destination);o.start(t);o.stop(t+.17);}catch{/* Audio is optional. */}}
+function hitEffect(x,y,amount){const b=document.createElement('div');b.className='burst';b.style.left=x+'px';b.style.top=y+'px';const label=document.createElement('b');label.textContent='+'+amount;b.append(label);for(let i=0;i<10;i++){let p=document.createElement('i'),angle=i*Math.PI/5,d=25+Math.random()*27;p.style.setProperty('--dx',Math.cos(angle)*d+'px');p.style.setProperty('--dy',Math.sin(angle)*d+'px');b.append(p);}arena.append(b);setTimeout(()=>b.remove(),700);}
+function registerMiss(x,y,expired=false){misses++;streak=0;stats();setFeedback(expired?'Too slow — streak reset':'Missed — streak reset');const el=document.createElement('span');el.className='miss-marker';el.textContent='×';el.style.left=x+'px';el.style.top=y+'px';arena.append(el);setTimeout(()=>el.remove(),480);arena.classList.remove('flash');void arena.offsetWidth;arena.classList.add('flash');tone('miss');}
+function catchBall(event){event.stopPropagation();if(state!=='running')return;let now=performance.now();if(now>=deadline){finish();return;}if(now>=targetDeadline){registerMiss(previousX,previousY,true);spawn(now);return;}hits++;streak++;bestStreak=Math.max(bestStreak,streak);const earned=10*multiplier();score+=earned;if(score>best){best=score;persistBest();}hitEffect(previousX,previousY,earned);stats();$('score-stat').classList.remove('bump');void $('score-stat').offsetWidth;$('score-stat').classList.add('bump');tone('hit');setFeedback(streak%5===0&&streak<=10?'Combo ×'+multiplier()+' unlocked!':'Nice catch! +'+earned);spawn(now);}
+target.addEventListener('click',catchBall);
+arena.addEventListener('click',e=>{if(state!=='running'||e.target!==arena)return;const now=performance.now();if(now>=deadline){finish();return;}const rect=arena.getBoundingClientRect();registerMiss(e.clientX-rect.left,e.clientY-rect.top);});
+$('play').addEventListener('click',()=>state==='paused'?resume():start());$('pause').addEventListener('click',()=>state==='running'?pause():resume());$('restart').addEventListener('click',start);
+durationButtons.forEach(b=>b.addEventListener('click',()=>{if(state==='running'||state==='paused')return;duration=Number(b.dataset.duration);ready();}));difficultyButtons.forEach(b=>b.addEventListener('click',()=>{if(state==='running'||state==='paused')return;difficulty=b.dataset.difficulty;ready();}));
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;$('sound').setAttribute('aria-pressed',String(soundOn));$('sound-label').textContent=soundOn?'Sound on':'Sound off';if(soundOn)tone('hit');});
+document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key.toLowerCase()==='p'&&(state==='running'||state==='paused')){e.preventDefault();state==='running'?pause():resume();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden && state==='running')pause();});
+function fitTarget(){if(previousX===null||state==='ready'||state==='ended')return;const size=Math.max(30,Math.min(modes[difficulty].size,arena.clientWidth-36,arena.clientHeight-36)),pad=size/2+18;previousX=Math.max(pad,Math.min(arena.clientWidth-pad,previousX));previousY=Math.max(pad,Math.min(arena.clientHeight-pad,previousY));target.style.width=size+'px';target.style.height=size+'px';target.style.left=previousX+'px';target.style.top=previousY+'px';}
+if('ResizeObserver' in window)new ResizeObserver(fitTarget).observe(arena);else window.addEventListener('resize',fitTarget);
+ready();
+</script>
 </body>
 </html>
